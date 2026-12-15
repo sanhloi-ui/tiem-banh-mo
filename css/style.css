@@ -302,3 +302,98 @@ h1 { font-size: clamp(2.5rem, 4.6vw, 3.6rem); } h2 { font-size: clamp(2.1rem, 3.
 @media (max-width: 560px) { .team-l { grid-template-columns: minmax(0, 1fr); } .huge { font-size: clamp(2.8rem, 12vw, 3.6rem); } .slide .huge { font-size: clamp(2.9rem, 12.5vw, 3.6rem); } .card h3 { font-size: 1.18rem; } .card .price { font-size: 1.2rem; } }
 @media (prefers-reduced-motion: reduce) { .w > span, .bdg { transform: none !important; opacity: 1 !important; } .sweep path { stroke-dashoffset: 0; } .tk-in { animation: none; } }
 @media print { .team, .ticker { display: none !important; } }
+
+/* ==================================================================
+   Giao diện v3: dễ thương + 3D (theo lựa chọn của nhóm)
+   - Font tiêu đề Coiny (tròn mập như kẹo), chữ thường Be Vietnam Pro
+   - Chữ "kẹo bóng": mặt chữ chuyển sắc có vệt sáng phía trên, dày một lớp, bóng mềm phía dưới
+   - Giao diện "đất sét phồng": thẻ, nút, ô bo tròn lớn, mép trên sáng, bóng hồng mềm
+   ================================================================== */
+:root {
+  --display: "Coiny", "Be Vietnam Pro", system-ui, sans-serif;
+  --candy: linear-gradient(180deg, #FFD3E0 0%, #FF9DBB 22%, #EC5E8B 48%, #D23F6D 72%, #B42F5A 100%);
+  --candy-w: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 40%, #FFE1EA 62%, #F7B9CC 100%);
+  --clay: 0 18px 34px -18px rgba(163, 42, 78, .42), 0 4px 10px -4px rgba(163, 42, 78, .18), inset 0 3px 0 rgba(255, 255, 255, .95), inset 0 -8px 16px rgba(236, 94, 139, .12);
+  --clay-sm: 0 10px 20px -12px rgba(163, 42, 78, .45), inset 0 2px 0 rgba(255, 255, 255, .95), inset 0 -5px 10px rgba(236, 94, 139, .12);
+}
+html { font-synthesis-weight: none; }
+body { background: radial-gradient(900px 520px at 8% 12%, #FFE4EC 0, transparent 70%), radial-gradient(760px 520px at 96% 46%, #FFEAF0 0, transparent 70%), radial-gradient(820px 560px at 20% 88%, #FDE3EB 0, transparent 70%), var(--bg); background-attachment: fixed; }
+h1, h2, h3 { font-weight: 400; letter-spacing: 0; line-height: 1.18; }
+.huge { font-size: clamp(2.5rem, 5.2vw, 4.4rem); line-height: 1.2; letter-spacing: 0; padding-bottom: .08em; }
+.slide .huge { font-size: clamp(2.6rem, 5.3vw, 4.6rem); }
+.pd-i h1 { font-size: clamp(2.1rem, 3.4vw, 3rem); line-height: 1.2; }
+
+/* Chữ kẹo bóng: áp cho từng từ đã tách (để chữ vẫn hiện từng từ) và các con số/giá quan trọng */
+.huge .w > span, .huge:not(.split), .pd-i h1, .price.big, .count b, .nums dd, .avg strong, .bdg b {
+  background: var(--candy); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 .045em 0 #9C2350) drop-shadow(0 .14em .12em rgba(142, 31, 69, .32));
+}
+.hero .huge:not(.split) { background: none; filter: none; }
+/* Trên nền đậm: kẹo trắng hồng */
+.slide:not(.ink) .huge .w > span, .story .huge .w > span, .team .huge .w > span, .count b, .story .nums dd, .meaning .huge .w > span {
+  background-image: var(--candy-w); filter: drop-shadow(0 .05em 0 #7A1A3C) drop-shadow(0 .16em .14em rgba(60, 10, 30, .35));
+}
+.w { clip-path: inset(-.8em -.3em -.5em -.3em); }
+.price.big { font: 400 2.5rem/1.15 var(--display); padding-bottom: .06em; }
+.count b { font-size: 3rem; line-height: 1.15; } .nums dd { font: 400 2.9rem/1.15 var(--display); }
+.avg strong { font: 400 4.2rem/1.1 var(--display); }
+.bdg { box-shadow: var(--clay); } .bdg b { font: 400 clamp(1.4rem, 2.2vw, 2rem)/1.15 var(--display); }
+
+/* Chữ Coiny ở các chỗ phụ: nhỏ lại, không giãn chữ */
+.logo { font: 400 1.6rem/1 var(--display); }
+.nav > div > a { font: 400 1.02rem/1 var(--display); letter-spacing: 0; }
+.mega b { font-size: 1.15rem; } .mnav a { font-size: 1.35rem; }
+.tabs button { font: 400 1.15rem/1 var(--display); }
+.cats b { font: 400 1.35rem/1.25 var(--display); }
+.card h3 { font: 400 1.12rem/1.3 var(--display); } .card .price { font: 400 1.18rem/1.2 var(--display); color: var(--berry); }
+.serv-l b { font-size: 1.5rem; } .values b, .who b, .steps b { font-size: 1.35rem; } .commit li { font-size: 1.35rem; }
+.meaning p { font: 400 clamp(1.7rem, 3.4vw, 2.8rem)/1.3 var(--display); }
+.quotes blockquote { font: 500 1.12rem/1.6 var(--body); } .quotes figure:first-child blockquote { font: 400 1.6rem/1.4 var(--display); color: var(--berry); }
+.foot .slogan { font-size: 1.45rem; line-height: 1.3; } .foot h2 { font-size: 1.25rem; }
+.team-l b { font: 600 1.02rem/1.3 var(--body); } .team-l .ava { font: 400 1.5rem/1 var(--display); }
+.code b { font: 400 1.35rem/1 var(--display); }
+.tk li { font: 400 clamp(1.25rem, 2.1vw, 1.8rem)/1.2 var(--display); }
+
+/* Nút nổi khối: mép trên sáng, đáy dày, bấm vào lún xuống */
+.btn { font: 400 1.08rem/1 var(--display); letter-spacing: .01em; border: 0; min-height: 52px; padding: 12px 30px 14px;
+  background: linear-gradient(180deg, #F06A94 0%, #D8436F 55%, #C2365F 100%); color: #fff;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .45), inset 0 -3px 0 rgba(120, 20, 55, .25), 0 5px 0 #8E1F45, 0 12px 20px -8px rgba(142, 31, 69, .55);
+  text-shadow: 0 1px 0 rgba(120, 20, 55, .35); transition: transform 140ms var(--eo), box-shadow 140ms var(--eo), filter 160ms ease; }
+.btn.light { background: linear-gradient(180deg, #FFFFFF 0%, #FFF1F5 100%); color: var(--berry); text-shadow: none; box-shadow: inset 0 2px 0 #fff, inset 0 -3px 0 rgba(236, 94, 139, .18), 0 5px 0 #F0A9BF, 0 12px 20px -8px rgba(60, 10, 30, .35); }
+.btn.ghost { background: linear-gradient(180deg, #FFFFFF 0%, #FFF1F5 100%); color: var(--berry); text-shadow: none; box-shadow: inset 0 2px 0 #fff, inset 0 0 0 2px var(--line), 0 5px 0 var(--line), 0 12px 20px -10px rgba(163, 42, 78, .35); }
+.btn.sm { font-size: .98rem; min-height: 42px; padding: 8px 18px 10px; }
+.btn:active { transform: translateY(4px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .35), 0 1px 0 #8E1F45, 0 4px 8px -4px rgba(142, 31, 69, .5); }
+.btn.light:active, .btn.ghost:active { box-shadow: inset 0 2px 0 #fff, inset 0 0 0 2px var(--line), 0 1px 0 #F0A9BF; }
+.btn:disabled { background: #EFE4E6; color: var(--out-t); box-shadow: 0 4px 0 #DCCBCF; text-shadow: none; transform: none; }
+@media (hover: hover) and (pointer: fine) { .btn:not(:disabled):hover { filter: brightness(1.05) saturate(1.05); } }
+.iconbtn { box-shadow: var(--clay-sm); }
+
+/* Đất sét phồng: thẻ sản phẩm, ô danh mục, khối nội dung */
+.card { background: linear-gradient(180deg, #FFFFFF 0%, #FFF7F9 100%); border-radius: 30px; padding: 10px 10px 18px; box-shadow: var(--clay); }
+.card-i { border-radius: 22px; } .card .tags { left: 20px; top: 20px; right: 20px; } .quick { right: 20px; box-shadow: var(--clay-sm); }
+.card-b { padding: 14px 8px 0; }
+.rail { padding: 8px 8px 30px; margin-inline: -8px; }
+.cats .sq { box-shadow: 0 20px 34px -18px rgba(163, 42, 78, .5), inset 0 0 0 6px #fff; border: 6px solid #fff; background: #fff; }
+.quotes figure, .serv-l > a, .values li, .who li, .steps li { background: linear-gradient(180deg, #FFFFFF 0%, #FFF6F8 100%); border-radius: 30px; padding: 26px; box-shadow: var(--clay); }
+.serv-l > a { padding: 14px; }
+.team-l li { background: linear-gradient(180deg, #FFFFFF 0%, #FFE9F0 100%); border: 0; color: var(--deep); box-shadow: inset 0 2px 0 #fff, inset 0 -5px 10px rgba(236, 94, 139, .15), 0 6px 0 #6E1534, 0 16px 24px -12px rgba(0, 0, 0, .35); }
+.team-l .ava { background: var(--candy); color: #fff; box-shadow: inset 0 2px 0 rgba(255, 255, 255, .55), inset 0 -3px 0 rgba(120, 20, 55, .3); text-shadow: 0 1px 0 rgba(120, 20, 55, .4); }
+.team-l .lead { background: linear-gradient(180deg, #FFF6D8 0%, #F6DE96 100%); }
+.team-l .lead .ava { background: linear-gradient(180deg, #F06A94, #B42F5A); }
+.team-l small { background: #fff; color: var(--deep); box-shadow: 0 2px 0 #E2C46E; }
+.ticker { box-shadow: inset 0 10px 20px -12px rgba(0, 0, 0, .3); }
+
+@media (max-width: 860px) {
+  .huge { font-size: clamp(2.1rem, 8.6vw, 3rem); } .slide .huge { font-size: clamp(2.2rem, 9vw, 3.1rem); }
+  .logo { font-size: 1.18rem; } .logo img { width: 46px; height: 46px; }
+  .nums dd { font-size: 1.85rem; } .count b { font-size: 2.4rem; } .card { padding: 8px 8px 14px; border-radius: 24px; } .card .tags { left: 16px; top: 16px; right: 16px; } .quick { right: 16px; }
+  .card h3 { font-size: 1rem; } .card .price { font-size: 1.05rem; } .quotes figure:first-child blockquote { font-size: 1.3rem; }
+}
+@media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
+
+/* Chữ kẹo trên nền sáng: bỏ phần đầu nhạt (bị chìm vào nền), giữ một vệt bóng mảnh,
+   thêm viền mận đậm quanh chữ để tách hẳn khỏi nền hồng */
+:root { --candy: linear-gradient(180deg, #E64F84 0%, #FF9CBD 13%, #EA5A8B 24%, #D23F6D 58%, #9E2350 100%); }
+.huge .w > span, .huge:not(.split), .pd-i h1, .price.big, .avg strong, .bdg b {
+  filter: drop-shadow(0 0 .6px #6E1534) drop-shadow(0 0 .6px #6E1534) drop-shadow(0 .05em 0 #7A1A3C) drop-shadow(0 .16em .14em rgba(122, 26, 60, .38));
+}
