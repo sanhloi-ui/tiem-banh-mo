@@ -8,19 +8,23 @@
   MO.gallery = function (list, cls) {
     return '<div class="space ' + (cls || '') + '" data-group>' + list.map(function (g) { return '<button type="button" class="' + (g.cls || '') + '" data-act="zoomGroup" data-cap="' + g.cap + '" aria-label="Xem ảnh lớn: ' + g.cap + '"><img src="' + g.src + '" alt="' + g.cap + '" loading="lazy"></button>'; }).join('') + '</div><p class="tiny center">Hình ảnh mang tính minh họa</p>';
   };
+  /* Chữ tiêu đề tách theo từ để hiện từng từ một */
+  MO.splitHtml = function (t) { return t.split(' ').map(function (w, i) { return '<span class="w" style="--d:' + i + '"><span>' + w + '</span></span>'; }).join(' '); };
+  function badges(b) { return (b || []).map(function (x, i) { return '<span class="bdg b' + (i + 1) + '"><b>' + x[0] + '</b><small>' + x[1] + '</small></span>'; }).join(''); }
+  var SWEEP = '<svg class="sweep" viewBox="0 0 600 540" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-30 430C90 330 170 540 320 400S520 110 640 190"/></svg>';
   function doily(img, alt, cls) { return '<div class="doily ' + cls + '"><img src="' + A + img + '" alt="' + alt + '"></div>'; }
   function slides() {
     var s = [
-      { c: '#F4BFCF', ink: 1, t: 'Bánh kem sinh nhật', p: SHOP.slogan, b: 'Chọn bánh kem', h: '#/danh-muc/banh-kem', a: doily('banh-kem/banh-kem-trai-cay-tuoi/1.jpg', 'Bánh kem trái cây tươi', 'big') + doily('banh-kem/banh-kem-mini-toi-gian/2.jpg', 'Bánh kem mini tối giản', 'small') },
-      { c: '#FCE8EE', ink: 1, t: 'Đặt bánh theo ý bạn', p: 'Gửi ảnh mẫu, chọn vị, chọn màu và chữ trên bánh. Từ 400.000đ.', b: 'Gửi yêu cầu', h: '#/dat-banh-theo-yeu-cau', a: doily('banh-kem/banh-kem-tao-hinh/2.jpg', 'Bánh kem tạo hình gấu trắng', 'big') + doily('banh-kem/banh-kem-ve-hinh/2.jpg', 'Bánh kem vẽ hình cô bé', 'small') }
+      { c: '#F4BFCF', ink: 1, t: 'Bánh kem sinh nhật', p: SHOP.slogan, b: 'Chọn bánh kem', h: '#/danh-muc/banh-kem', a: doily('banh-kem/banh-kem-trai-cay-tuoi/1.jpg', 'Bánh kem trái cây tươi', 'big') + doily('banh-kem/banh-kem-mini-toi-gian/2.jpg', 'Bánh kem mini tối giản', 'small'), bd: [['12–22', 'size bánh'], ['3 km', 'freeship']] },
+      { c: '#FCE8EE', ink: 1, t: 'Đặt bánh theo ý bạn', p: 'Gửi ảnh mẫu, chọn vị, chọn màu và chữ trên bánh. Từ 400.000đ.', b: 'Gửi yêu cầu', h: '#/dat-banh-theo-yeu-cau', a: doily('banh-kem/banh-kem-tao-hinh/2.jpg', 'Bánh kem tạo hình gấu trắng', 'big') + doily('banh-kem/banh-kem-ve-hinh/2.jpg', 'Bánh kem vẽ hình cô bé', 'small'), bd: [['400k', 'giá từ'], ['2 ngày', 'đặt trước']] }
     ];
-    if (FESTIVE) s.unshift({ c: '#C2365F', t: 'Giáng sinh ngọt ngào cùng Tiệm bánh Mơ', count: 1, b: 'Xem bộ sưu tập', h: '#/danh-muc/giang-sinh', a: doily('banh-kem/banh-kem-red-velvet/1.jpg', 'Bánh kem red velvet', 'big') + doily('banh-hot-trend/mochi-kem-dau-hop-4-cai/1.jpg', 'Mochi kem dâu', 'small') });
+    if (FESTIVE) s.unshift({ c: '#C2365F', t: 'Giáng sinh ngọt ngào cùng Tiệm bánh Mơ', count: 1, b: 'Xem bộ sưu tập', h: '#/danh-muc/giang-sinh', a: doily('banh-kem/banh-kem-red-velvet/1.jpg', 'Bánh kem red velvet', 'big') + doily('banh-hot-trend/mochi-kem-dau-hop-4-cai/1.jpg', 'Mochi kem dâu', 'small'), bd: [[PRODUCTS.filter(function (p) { return p.noel; }).length + ' món', 'cho đêm Noel'], ['−10%', 'mã NOEL2026']] });
     return s;
   }
   function hero(S) {
     return '<section class="hero" aria-roledescription="carousel" aria-label="Giới thiệu nổi bật" style="--icing:' + S[0].c + '"><div class="slides">' + S.map(function (s, i) {
       var h = i ? 'h2' : 'h1';
-      return '<div class="slide ' + (s.ink ? 'ink' : '') + (i ? '' : ' on') + '" style="background:' + s.c + '"' + (i ? ' inert' : '') + '><div class="wrap"><div class="hero-t"><' + h + ' class="huge">' + s.t + '</' + h + '>' + (s.p ? '<p>' + s.p + '</p>' : '') + (s.count ? '<div class="count" data-count-down role="timer" aria-label="Đếm ngược tới 25/12"></div>' : '') + '<a class="btn ' + (s.ink ? '' : 'light') + '" href="' + s.h + '">' + s.b + '</a></div><div class="hero-a">' + s.a + '</div></div></div>';
+      return '<div class="slide ' + (s.ink ? 'ink' : '') + (i ? '' : ' on') + '" style="background:' + s.c + '"' + (i ? ' inert' : '') + '><div class="wrap"><div class="hero-t"><' + h + ' class="huge">' + MO.splitHtml(s.t) + '</' + h + '>' + (s.p ? '<p>' + s.p + '</p>' : '') + (s.count ? '<div class="count" data-count-down role="timer" aria-label="Đếm ngược tới 25/12"></div>' : '') + '<a class="btn ' + (s.ink ? '' : 'light') + '" href="' + s.h + '">' + s.b + '</a></div><div class="hero-a">' + SWEEP + s.a + badges(s.bd) + '</div></div></div>';
     }).join('') + '</div><button type="button" class="iconbtn arr l" data-h="-1" aria-label="Slide trước">' + ic('left') + '</button><button type="button" class="iconbtn arr r" data-h="1" aria-label="Slide sau">' + ic('right') + '</button><div class="dots">' + S.map(function (s, i) { return '<button type="button" data-i="' + i + '" aria-label="Slide ' + (i + 1) + '"' + (i ? '' : ' aria-current="true"') + '></button>'; }).join('') + '</div><div class="drip" aria-hidden="true"></div></section>';
   }
   function heroInit(root, S) {
@@ -51,6 +55,11 @@
       .map(function (p) { return { p: p, s: (p.images.length ? 100 : 0) + (p.badges.length ? 50 : 0) + MO.reviews.stat(p.id).n }; })
       .sort(function (a, b) { return b.s - a.s; }).slice(0, 8).map(function (x) { return MO.card(x.p); }).join('');
   }
+  /* Dải cam kết chạy ngang dưới banner (bản sao thứ hai chỉ để nối vòng, trình đọc màn hình bỏ qua) */
+  function ticker(l) {
+    var row = function (hide) { return '<ul class="tk"' + (hide ? ' aria-hidden="true"' : '') + '>' + l.map(function (x) { return '<li>' + ic(x[0]) + x[1] + '</li>'; }).join('') + '</ul>'; };
+    return '<section class="ticker" aria-label="Cam kết của Mơ"><div class="tk-in">' + row() + row(1) + '</div></section>';
+  }
   var TABS = [['banh-kem', 'Bánh kem'], ['banh-hot-trend', 'Hot trend'], ['banh-an-vat', 'Bánh ngọt']];
 
   MO.views.home = function () {
@@ -59,7 +68,7 @@
     return {
       title: 'Trang chủ', cls: 'home',
       html: hero(S) +
-        '<section class="wrap promise"><ul>' + [['cake', 'Bánh làm tươi mỗi ngày'], ['check', 'Đúng mẫu, đúng hẹn'], ['box', 'Đóng gói cẩn thận'], ['truck', 'Freeship bán kính 3 km']].map(function (x) { return '<li>' + ic(x[0]) + x[1] + '</li>'; }).join('') + '</ul></section>' +
+        ticker([['cake', 'Bánh làm tươi mỗi ngày'], ['check', 'Đúng mẫu, đúng hẹn'], ['box', 'Đóng gói cẩn thận'], ['truck', 'Freeship bán kính 3 km'], ['pin', '16 Lữ Gia, Quy Nhơn']]) +
         '<section class="wrap sec rise"><h2 class="huge">Hôm nay bạn thèm gì?</h2><div class="cats">' + CATEGORIES.map(function (c) { return '<a href="#/danh-muc/' + c.slug + '"><span class="sq"><img src="' + A + c.cover + '" alt="" loading="lazy"></span><b>' + c.name + '</b></a>'; }).join('') + '</div></section>' +
         (FESTIVE ? '<section class="noel rise"><div class="wrap"><div class="sec-h"><div><h2 class="huge">Bộ sưu tập Giáng sinh</h2><p>' + MO.cat('giang-sinh').intro + '</p></div><div class="rail-nav"><button type="button" class="iconbtn" data-rail="-1" aria-label="Cuộn sang trái">' + ic('left') + '</button><button type="button" class="iconbtn" data-rail="1" aria-label="Cuộn sang phải">' + ic('right') + '</button></div></div><div class="rail" tabindex="0" aria-label="Sản phẩm Giáng sinh">' + noel.map(MO.card).join('') + '</div><a class="btn" href="#/danh-muc/giang-sinh">Xem cả bộ sưu tập</a></div></section>' : '') +
         '<section class="story rise"><img src="assets/store/khong-gian-2.jpg" alt="Không gian tiệm bánh với tủ kính và bàn gỗ" loading="lazy"><div><h2 class="huge">Vì sao tên là Mơ?</h2><p class="lead">' + SHOP.nameMeaning + '</p><p>' + SHOP.intro + '</p><dl class="nums"><div><dt>mẫu bánh và phụ kiện</dt><dd><span data-num="60">60</span>+</dd></div><div><dt>dòng sản phẩm</dt><dd><span data-num="8">8</span></dd></div><div><dt>mỗi ngày</dt><dd>07:30–21:00</dd></div><div><dt>freeship</dt><dd><span data-num="3">3</span> km</dd></div></dl><a class="btn light" href="#/ve-chung-toi">Tìm hiểu thêm</a></div></section>' +

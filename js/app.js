@@ -22,7 +22,8 @@
   }
   function footer() {
     var pol = [['dat-coc', 'Đặt cọc'], ['huy-don', 'Hủy đơn'], ['doi-tra', 'Đổi trả'], ['giao-hang', 'Giao hàng'], ['bao-quan', 'Bảo quản']];
-    $('#foot').innerHTML = '<footer class="foot"><div class="wrap foot-in"><div class="foot-a"><img src="assets/brand/logo-tron.png" alt="Logo Tiệm bánh Mơ" width="104" height="104" loading="lazy"><p class="slogan">' + SHOP.slogan + '</p><p>' + SHOP.intro + '</p></div>' +
+    var team = '<section class="team" aria-labelledby="team-h"><div class="wrap"><div class="team-h"><h2 id="team-h" class="huge">' + TEAM.name + ' thực hiện</h2><p>' + TEAM.note + '</p></div><ol class="team-l">' + TEAM.members.map(function (m) { var w = m.name.split(' '); return '<li' + (m.lead ? ' class="lead"' : '') + '><span class="ava" aria-hidden="true">' + w[w.length - 1].charAt(0) + '</span><span><b>' + esc(m.name) + '</b>' + (m.lead ? '<small>Nhóm trưởng</small>' : '') + '</span></li>'; }).join('') + '</ol></div></section>';
+    $('#foot').innerHTML = team + '<footer class="foot"><div class="wrap foot-in"><div class="foot-a"><img src="assets/brand/logo-tron.png" alt="Logo Tiệm bánh Mơ" width="104" height="104" loading="lazy"><p class="slogan">' + SHOP.slogan + '</p><p>' + SHOP.intro + '</p></div>' +
       '<div><h2>Liên hệ</h2><ul class="contact"><li>' + ic('pin') + '<a href="' + SHOP.directions + '" target="_blank" rel="noopener">' + SHOP.address + '</a></li><li>' + ic('phone') + '<a href="' + SHOP.tel + '">' + SHOP.hotline + '</a></li><li>' + ic('chat') + '<a href="' + SHOP.zaloUrl + '" target="_blank" rel="noopener">Zalo ' + SHOP.zalo + '</a></li><li>' + ic('users') + (SHOP.fanpageUrl ? '<a href="' + esc(SHOP.fanpageUrl) + '" target="_blank" rel="noopener">' + SHOP.fanpage + '</a>' : '<span>Fanpage: ' + SHOP.fanpage + '</span>') + '</li>' + (SHOP.email ? '<li>' + ic('chat') + '<a href="mailto:' + esc(SHOP.email) + '">' + esc(SHOP.email) + '</a></li>' : '') + '<li>' + ic('clock') + '<span>' + SHOP.hours + '</span></li></ul></div>' +
       '<div><h2>Xem nhanh</h2><ul>' + navLinks().slice(1).concat([['#/lien-he', 'Liên hệ']]).map(function (l) { return '<li><a href="' + l[0] + '">' + l[1] + '</a></li>'; }).join('') + '</ul></div>' +
       '<div><h2>Chính sách</h2><ul>' + pol.map(function (l) { return '<li><a href="#/chinh-sach?muc=' + l[0] + '">' + l[1] + '</a></li>'; }).join('') + '</ul></div></div><p class="copy">© 2026 Tiệm bánh Mơ • Website demo phục vụ học tập</p></footer>';
@@ -141,12 +142,32 @@
     if (v.after) v.after(main);
     reveal();
   };
+  /* Tiêu đề lớn: tách chữ thành từng từ, giữ nguyên thẻ con như số mũ */
+  function splitWords(h) {
+    var n = 0;
+    Array.prototype.slice.call(h.childNodes).forEach(function (c) {
+      if (c.nodeType !== 3 || !c.textContent.trim()) return;
+      var f = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(function (w) {
+        if (!w) return;
+        if (/^\s+$/.test(w)) { f.appendChild(document.createTextNode(' ')); return; }
+        var o = document.createElement('span'), i = document.createElement('span');
+        o.className = 'w'; o.style.setProperty('--d', n++); i.textContent = w; o.appendChild(i); f.appendChild(o);
+      });
+      h.replaceChild(f, c);
+    });
+    h.classList.add('split');
+  }
   /* Khối hiện dần khi cuộn tới; luôn có lối thoát để nội dung không bao giờ bị ẩn */
   function reveal() {
     if (io) io.disconnect();
-    var els = $$('.rise'); if (MO.reduced || !('IntersectionObserver' in window)) return;
-    io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('wait'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-    els.forEach(function (el) { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('wait'); io.observe(el); } });
+    $$('#main .huge:not(.split), #foot .huge:not(.split)').filter(function (h) { return !h.closest('.hero'); }).forEach(splitWords);
+    var heads = $$('.huge.split:not(.in)'), show = function (h) { h.classList.add('in'); };
+    if (MO.reduced || !('IntersectionObserver' in window)) { heads.forEach(show); return; }
+    io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('wait'); e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    $$('.rise').forEach(function (el) { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('wait'); io.observe(el); } });
+    heads.forEach(function (h) { if (h.getBoundingClientRect().top < innerHeight) requestAnimationFrame(function () { requestAnimationFrame(function () { show(h); }); }); else io.observe(h); });
+    setTimeout(function () { heads.forEach(show); }, 6000);
   }
   addEventListener('hashchange', MO.route);
   addEventListener('scroll', function () { if (cur === location.hash) pos[cur] = scrollY; var u = $('.fl.up'); if (u) u.hidden = scrollY < 700; }, { passive: true });

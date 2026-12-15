@@ -81,6 +81,17 @@ window.FAQ = {
 };
 
 /* Đơn mẫu để tra cứu thử: MO-DEMO-0001 */
+/* Nhóm thực hiện website (theo file danh sách Nhóm 1). Chỉ hiện họ tên theo yêu cầu của nhóm. */
+window.TEAM = {
+  name: 'Nhóm 1',
+  note: 'Website demo phục vụ học tập, do Nhóm 1 thực hiện.',
+  members: [
+    { name: 'Huỳnh Công Danh', lead: true }, { name: 'Huỳnh Thị Mỹ Hạnh' }, { name: 'Bùi Thanh Hiếu' }, { name: 'Nguyễn Sanh Lợi' },
+    { name: 'Ngô Phan Quỳnh Như' }, { name: 'Nguyễn Phương Hồng Thảo' }, { name: 'Nguyễn Thanh Trà' }, { name: 'Lê Ngọc Bảo Trâm' },
+    { name: 'Nguyễn Thùy Trâm' }, { name: 'Lê Tấn Vĩ' }, { name: 'Nguyễn Thị Thanh Xuân' }
+  ]
+};
+
 window.DEMO_ORDER = {
   code: 'MO-DEMO-0001', createdAt: new Date(2026, 11, 13, 9, 20).getTime(), fixedStep: 2, demo: true,
   buyer: { name: 'Khách Demo', phone: '0900000000', email: '' },
