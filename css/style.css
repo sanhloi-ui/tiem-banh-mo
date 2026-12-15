@@ -397,3 +397,10 @@ h1, h2, h3 { font-weight: 400; letter-spacing: 0; line-height: 1.18; }
 .huge .w > span, .huge:not(.split), .pd-i h1, .price.big, .avg strong, .bdg b {
   filter: drop-shadow(0 0 .6px #6E1534) drop-shadow(0 0 .6px #6E1534) drop-shadow(0 .05em 0 #7A1A3C) drop-shadow(0 .16em .14em rgba(122, 26, 60, .38));
 }
+
+/* Khối Nhóm 1: học phần và giảng viên */
+.team-c { display: grid; gap: 10px; margin: 0; } .team-c div { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.team-c dt { color: #F9DCE5; font-size: .95rem; } .team-c dt::after { content: ":"; } .team-c dd { margin: 0; font: 400 1.3rem/1.3 var(--display); color: #fff; }
+.team-n { margin-top: 30px; color: #F9DCE5; font-size: .95rem; }
+/* Chữ V của Coiny giống chữ U: tên người dùng font thường để đọc đúng */
+.team-c dd { font: 700 1.2rem/1.3 var(--body); } .team-l .ava { font: 800 1.35rem/1 var(--body); }

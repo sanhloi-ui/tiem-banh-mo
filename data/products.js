@@ -2212,3 +2212,5 @@ window.PRODUCTS = [
   "priceNote": ""
  }
 ];
+/* Chỉ bày bán sản phẩm đã có ảnh thật; mẫu chưa có ảnh được ẩn đi (thêm ảnh vào assets/products rồi chạy lại tools/gen_products.py là hiện lại) */
+window.PRODUCTS = window.PRODUCTS.filter(function (p) { return p.images.length; });

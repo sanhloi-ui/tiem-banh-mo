@@ -1,7 +1,7 @@
 /* Đánh giá: dữ liệu mẫu (data/reviews.js) + đánh giá người xem tự viết (localStorage) */
 (function () {
   var LABEL = ['', 'Tệ', 'Chưa tốt', 'Bình thường', 'Hài lòng', 'Tuyệt vời'], TAGS = ['Bánh mềm', 'Đóng gói đẹp', 'Giao đúng giờ', 'Vừa ngọt'];
-  function all(id) { return MO.store.get('reviews', []).concat(SEED_REVIEWS).filter(function (r) { return !id || r.productId === id; }); }
+  function all(id) { return MO.store.get('reviews', []).concat(SEED_REVIEWS).filter(function (r) { return (!id || r.productId === id) && MO.prod(r.productId); }); }
   function stat(id) { var a = all(id), n = a.length; return { n: n, avg: n ? Math.round(a.reduce(function (s, r) { return s + r.stars; }, 0) / n * 10) / 10 : 0 }; }
   function card(r) {
     var liked = MO.store.get('liked', []).indexOf(r.key) > -1;

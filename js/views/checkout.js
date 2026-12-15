@@ -171,7 +171,7 @@
             receiver: f.other ? { name: f.rname, phone: f.rphone.replace(/[\s.-]/g, '') } : null, card: f.other ? f.card || '' : '',
             lines: l.map(function (x) { return { id: x.id, custom: x.custom, name: nameOf(x), img: x.custom ? '' : MO.prod(x.id).images[0] || '', opts: S.optText(x), date: x.date, slot: x.slot, price: S.unit(x), qty: x.qty, mto: S.made(x) }; }),
             ship: { mode: f.mode, zone: del ? +f.zone : null, address: del ? f.address + ', Quy Nhơn' : '', note: del ? f.snote || '' : '' }, invoice: f.inv ? { company: f.company, tax: f.tax } : null,
-            need: q.mode ? [] : S.get('need', []).map(function (id) { return MO.prod(id).name; }), sums: s, pay: { method: method, paid: paid, isDeposit: paid > 0 && paid < s.total }
+            need: q.mode ? [] : S.get('need', []).filter(MO.prod).map(function (id) { return MO.prod(id).name; }), sums: s, pay: { method: method, paid: paid, isDeposit: paid > 0 && paid < s.total }
           };
           S.sell(l, 1); S.saveOrder(o);
           if (!q.mode) { S.saveCart(S.cart().filter(function (x) { return !x.sel; })); S.set('need', []); }

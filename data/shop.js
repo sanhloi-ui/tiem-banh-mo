@@ -6,7 +6,7 @@ window.SHOP = {
   website: 'tiembanhmo.com', hotline: '1800 3450', tel: 'tel:18003450', zalo: '0945 694 983', zaloUrl: 'https://zalo.me/0945694983',
   fanpage: 'Tiệm bánh Mơ - Mơ Bakery',
   fanpageUrl: '', // [CHỜ BỔ SUNG] dán link fanpage vào đây, web sẽ tự hiện link
-  email: '',      // [CHỜ BỔ SUNG] dán email vào đây, web sẽ tự hiện dòng email
+  email: 'huynhcongdanh.hcd06@gmail.com',
   address: '16 Lữ Gia, Quy Nhơn Nam, Gia Lai', hours: '07:30 – 21:00 mỗi ngày',
   map: 'https://www.google.com/maps?q=16+L%E1%BB%AF+Gia,+Quy+Nh%C6%A1n+Nam,+Gia+Lai&output=embed',
   directions: 'https://www.google.com/maps/dir/?api=1&destination=16+L%E1%BB%AF+Gia%2C+Quy+Nh%C6%A1n+Nam%2C+Gia+Lai',
@@ -84,6 +84,8 @@ window.FAQ = {
 /* Nhóm thực hiện website (theo file danh sách Nhóm 1). Chỉ hiện họ tên theo yêu cầu của nhóm. */
 window.TEAM = {
   name: 'Nhóm 1',
+  course: 'Thương mại điện tử',
+  teacher: 'TS. Vũ Thị Nữ',
   note: 'Website demo phục vụ học tập, do Nhóm 1 thực hiện.',
   members: [
     { name: 'Huỳnh Công Danh', lead: true }, { name: 'Huỳnh Thị Mỹ Hạnh' }, { name: 'Bùi Thanh Hiếu' }, { name: 'Nguyễn Sanh Lợi' },
